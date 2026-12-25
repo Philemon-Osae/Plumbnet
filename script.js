@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WHATSAPP = "233244993997";
-
   const menuToggle = $("#menuToggle"), navLinks = $("#navLinks");
   if (menuToggle && navLinks) {
     const closeMenu = () => { navLinks.classList.remove("open"); menuToggle.classList.remove("active"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); };
@@ -17,7 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
     window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
   }
-
   const tagEl = $("#rotatingTag");
   if (tagEl && !prefersReducedMotion) {
     const phrases = ["Over 2 Decades of Plumbing", "Sales · Installation · Maintenance", "Water, Done Right"];
@@ -32,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     setTimeout(typeLoop, 1600);
   }
-
   const progress = $("#progress"), toTop = $("#toTop");
   const updateUI = () => {
     const st = window.scrollY || document.documentElement.scrollTop;
@@ -47,32 +44,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const obs = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); } }); }, { threshold: 0.12 });
     cards.forEach(c => obs.observe(c));
   } else cards.forEach(c => c.classList.add("visible"));
-
-  /* WATER RIPPLE — TAP HERO = WATER */
   const heroEl = document.querySelector(".hero");
   if (heroEl && !prefersReducedMotion) {
     heroEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a, button, input, select")) return;
       const rect = heroEl.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = e.clientX - rect.left; const y = e.clientY - rect.top;
       const ripple = document.createElement("span");
-      ripple.className = "tap-ripple";
-      ripple.style.left = x + "px"; ripple.style.top = y + "px";
+      ripple.className = "tap-ripple"; ripple.style.left = x + "px"; ripple.style.top = y + "px";
       ripple.style.width = "110px"; ripple.style.height = "110px";
-      heroEl.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 950);
+      heroEl.appendChild(ripple); setTimeout(() => ripple.remove(), 950);
       const ripple2 = document.createElement("span");
-      ripple2.className = "tap-ripple";
-      ripple2.style.left = x + "px"; ripple2.style.top = y + "px";
-      ripple2.style.width = "70px"; ripple2.style.height = "70px";
-      ripple2.style.animationDelay = "0.12s";
-      heroEl.appendChild(ripple2);
-      setTimeout(() => ripple2.remove(), 1100);
+      ripple2.className = "tap-ripple"; ripple2.style.left = x + "px"; ripple2.style.top = y + "px";
+      ripple2.style.width = "70px"; ripple2.style.height = "70px"; ripple2.style.animationDelay = "0.12s";
+      heroEl.appendChild(ripple2); setTimeout(() => ripple2.remove(), 1100);
     });
   }
-
-  /* FIX 4: QUOTE — No fake price. Request only. */
   let lastQuote = "";
   const quoteBtn = $("#quoteBtn");
   if (quoteBtn) quoteBtn.addEventListener("click", () => {
@@ -86,8 +73,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (quoteSend) quoteSend.addEventListener("click", () => {
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello PlumbNet H2O, I want a quote.\n\nQuote request: ${lastQuote || "Not prepared yet"}\n\nPlease call me back with a quote.`)}`, "_blank");
   });
-
-  /* DOC BUILDER */
   function downloadDoc(filename, title, lines) {
     const header = `${title}\nPlumbNet H2O Engineering — Accra, Ghana\nWhatsApp: 0244 993 997\nDate: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}\n\n`;
     const body = lines.map(l => `${l}`).join("\n");
@@ -98,34 +83,18 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function getBookingText() {
-    return [
-      `Name: ${$("#bkName").value || "-"}`,
-      `Phone / WhatsApp: ${$("#bkPhone").value || "-"}`,
-      `Location / Address: ${$("#bkLocation").value || "-"}`,
-      `Service Needed: ${$("#bkService").value}`,
-      `Urgency: ${$("#bkUrgency").value}`,
-      `Preferred Date: ${$("#bkDate").value || "Not specified"}`,
-      `Problem / Details: ${$("#bkDetails").value || "Not provided"}`,
-    ];
+    return [`Name: ${$("#bkName").value || "-"}`,`Phone / WhatsApp: ${$("#bkPhone").value || "-"}`,`Location / Address: ${$("#bkLocation").value || "-"}`,`Service Needed: ${$("#bkService").value}`,`Urgency: ${$("#bkUrgency").value}`,`Preferred Date: ${$("#bkDate").value || "Not specified"}`,`Problem / Details: ${$("#bkDetails").value || "Not provided"}`];
   }
   function getApplyText() {
-    return [
-      `Name: ${$("#apName").value || "-"}`,
-      `Phone / WhatsApp: ${$("#apPhone").value || "-"}`,
-      `Role Applied For: ${$("#apRole").value}`,
-      `Experience: ${$("#apExp").value}`,
-      `Location: ${$("#apLocation").value}`,
-      `Experience / Skills: ${$("#apSkills").value || "Not provided"}`,
-    ];
+    return [`Name: ${$("#apName").value || "-"}`,`Phone / WhatsApp: ${$("#apPhone").value || "-"}`,`Role Applied For: ${$("#apRole").value}`,`Experience: ${$("#apExp").value}`,`Location: ${$("#apLocation").value}`,`Experience / Skills: ${$("#apSkills").value || "Not provided"}`];
   }
-  /* FIX 2: PDF — Print ONLY this booking / application, not whole site */
   function printOnly(title, lines) {
     const area = $("#print-area");
     if (!area) { window.print(); return; }
     area.innerHTML = `<h2>${title}</h2><p>PlumbNet H2O Engineering — Accra, Ghana · WhatsApp: 0244 993 997</p><p>Date: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p><hr>${lines.map(l => `<p>${l.replace(/</g,"&lt;")}</p>`).join("")}<hr><p>Final price / decision after inspection / interview.</p>`;
-    // Give browser a tick to render, then print, then clear
-    setTimeout(() => { window.print(); setTimeout(() => { area.innerHTML = ""; }, 500); }, 100);
+    window.print();
   }
+  window.addEventListener("afterprint", () => { const a = $("#print-area"); if (a) a.innerHTML = ""; });
   const bkDoc = $("#bkDoc");
   if (bkDoc) bkDoc.addEventListener("click", () => {
     if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return; }
@@ -161,20 +130,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const msg = `Hello PlumbNet H2O, I want to apply.\n\n${getApplyText().join("\n")}\n\nI downloaded my DOC copy. If I attach it here, that be the file. Please call me.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   });
-
-  /* FIX 5: BOT — Whole-word match only. "this" no go trigger "hi", "know" no go trigger emergency. */
   const assistantButton = $("#pj-ai-btn"), assistantBox = $("#pj-ai-box"), assistantClose = $("#pj-ai-close"), assistantMessages = $("#pj-ai-messages"), assistantInput = $("#pj-ai-text"), assistantSend = $("#pj-ai-send");
   let assistantStarted = false;
   function escapeReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function matchesWholeWord(text, keyword){
-    // keyword can be phrase like "bore hole" — match whole phrase with word boundaries
     const re = new RegExp(`\\b${escapeReg(keyword)}\\b`, "i");
     return re.test(text);
   }
   const KNOW = [
     { keys: ["price","how much","cost","charge","fee","quote"], answer: "Price depends on job, materials and location in Accra. Send a Quote Request on this page. We give final quote after inspection, before work starts. Want to book?" },
-    { keys: ["leak","burst"], answer: "Leak repair na our work — pipe, tap, ceiling, hidden leak. Turn off main valve if e dey burst, then book. We go find am, fix am, test am. Is it emergency now?" },
-    { keys: ["blocked","choke","drain","toilet"], answer: "Blocked pipes / WC / drain — we clear am, flush am, make water flow again. Tell me: WC, sink, or main drain?" },
+    { keys: ["leak","leaks","leaking","burst"], answer: "Leak repair na our work — pipe, tap, ceiling, hidden leak. Turn off main valve if e dey burst, then book. We go find am, fix am, test am. Is it emergency now?" },
+    { keys: ["blocked","choke","choked","drain","toilet","wc","bathroom"], answer: "Blocked pipes / WC / drain — we clear am, flush am, make water flow again. Tell me: WC, sink, or main drain?" },
     { keys: ["borehole","bore hole"], answer: "Yes! Borehole drilling + pump + tank + pressure system. We do drilling, installation and maintenance. Where is the site in Accra?" },
     { keys: ["treatment","filter","clean water"], answer: "Yes! Water treatment — filtration, softening, clean & safe water for home & business. Borehole water or pipe water?" },
     { keys: ["heater","hot water","geyser"], answer: "Yes! Electric & solar water heaters — sales, installation, repair. Which one you want: electric or solar?" },
@@ -213,6 +179,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (assistantInput) assistantInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); sendMsg(); } });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && assistantBox?.classList.contains("open")) closeAssistant(); });
   document.addEventListener("click", (e) => { if (!assistantBox || !assistantBox.classList.contains("open")) return; if (assistantBox.contains(e.target) || assistantButton.contains(e.target)) return; closeAssistant(); });
-
   document.documentElement.classList.add("js-ready");
 });
