@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (bkDoc) bkDoc.addEventListener("click", () => {
     if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return; }
     downloadDoc("PlumbNet-Booking.doc", "PLUMBNET H2O — BOOKING REQUEST", getBookingText());
-    const hint = $("#bkHint"); if (hint) hint.textContent = "DOC downloaded. Now tap Send on WhatsApp for details — attach the DOC yourself inside WhatsApp if you want PlumbNet to have the file.";
+    const hint = $("#bkHint"); if (hint) hint.textContent = "DOC downloaded. Now tap Send on WhatsApp for details — attach the DOC yourself inside WhatsApp if you want PlumbNet to have the file. If your phone no get app to open DOC, use Print as PDF.";
   });
   const bkPdf = $("#bkPdf");
   if (bkPdf) bkPdf.addEventListener("click", () => {
