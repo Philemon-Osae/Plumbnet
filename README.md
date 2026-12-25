@@ -1,174 +1,341 @@
+PlumbNet H2O Engineering
 
-# PlumbNet H2O Engineering 💧
+Professional Plumbing, Water Systems & Engineering Services in Accra, Ghana.
 
-> Water, done right. — Plumber in Accra, Ghana
-
-Professional website for **PlumbNet H2O Engineering** — Sales, Installation & Maintenance.  
-Over 2 decades in both traditional and modern plumbing.
-
-
-**WhatsApp:** [+233 244 993 997](https://wa.me/233244993997)  
-**Phone:** 0244 993 997
+""Live Website" (https://img.shields.io/badge/Live-Website-00A651?style=for-the-badge)" (https://plumbnet.vercel.app)
+""GitHub" (https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)" (https://github.com/Philemon-Osae/Plumbnet)
 
 ---
 
-## ✨ Features
+Project Information
 
-### For Customers
-- **Hero with water feel** — Tap the blue Hero background → water ripple rings, gentle wave + rising bubbles (subtle, professional)
-- **Services** — 8 cards: Traditional (Leak Repair, WC & Bathroom, Full House Piping, Blocked Pipes) + Modern (Borehole Drilling, Water Treatment, Water Heaters, Solar / Electrical / Drainage / Construction)
-- **Request a Quote** — Job + Area in Accra + Urgency → prepares a quote request, send on WhatsApp. No fake price. Final price after inspection.
-- **Booking Form — DOC Copy + WhatsApp Details**
-    - `Download Booking DOC` → downloads `PlumbNet-Booking.doc` (Word, keeps copy)
-    - `Print This Booking as PDF` → prints **only this booking**, not the whole site → phone Print → Save as PDF
-    - `Send Booking Details on WhatsApp` → sends details as text straight to PlumbNet WhatsApp 0244 993 997
-    - **Honest flow:** WhatsApp no fit auto-attach file from website. Customer downloads DOC, then attaches the DOC themselves inside WhatsApp if they want PlumbNet to have the file.
-- **Emergency banner** — burst pipe / leak / blocked WC → call now to check availability
-- **FAQ** — price, parts sales, emergency, areas served, booking, hiring
-- **Booking Assistant Bot (Automated Assistant)** — trained: price, leak / leaks / leaking, blocked / choked, WC / bathroom, borehole, treatment, heater, solar, job, location, emergency. Matches whole words only — `this` no go trigger greeting, `know` no go trigger emergency.
-
-### For Job Seekers (Careers)
-- **Application Form — DOC Copy + WhatsApp Details** (same honest way as booking)
-- Roles: Plumber, Plumber Apprentice / Helper, Electrician, Solar Technician, Borehole / Water Treatment Technician
-- Experience, location, skills → DOC download + WhatsApp details send (attach DOC yourself inside WhatsApp if you want)
-- `Print This Application as PDF` prints only the application
-
-### Design
-- **Blue & White** — trust, water, clean
-- Unvibed, senior-level, mobile-first
-- Sticky nav + mobile hamburger, progress bar, back-to-top
-- Book button bottom-left (above Netlify badge zone), assistant opens above am
-- Netlify badge hidden (CSS + dashboard toggle)
-- Buttons visible: Hero buttons = white on blue. Card buttons = blue on white.
+Detail| Information
+Project| PlumbNet H2O Engineering Website
+Business Owner| Mr David Adjei
+Client| Mr David Adjei
+Developer| Philemon Osae-Hienno Kodua
+Location| Accra, Ghana
+Industry| Plumbing & Water Engineering
+Website Type| Multi-page Business Website
+Live Website| https://plumbnet.vercel.app
+Repository| https://github.com/Philemon-Osae/Plumbnet
+Hosting| Vercel
 
 ---
 
-## 📁 Files
+1. Project Overview
 
-plumbnet-h2o-engineering/
-├── http://index.html   # All sections: Hero, About, Services, Quote, Booking, Careers, FAQ, Contact, Bot
-├── http://style.css    # Blue & white theme + water animation + responsive + print-only CSS
-├── http://script.js    # Menu, typewriter, water ripple, quote request, DOC/PDF builder, trained bot (whole-word match)
-└── http://README.md
+PlumbNet H2O Engineering is a plumbing and water engineering company in Accra, Ghana, owned by Mr David Adjei, with over two decades of experience in traditional and modern plumbing.
 
-No build step. No framework. Just HTML + CSS + JS.
+This project involved designing and developing a professional, mobile-friendly, multi-page business website to establish the company's online presence, attract customers, simplify service bookings and provide an online application platform for prospective employees.
+
+The website is designed to do more than display business information. It provides practical tools that allow customers to request quotations, book multiple services, schedule recurring maintenance and communicate directly with the business.
+
+The platform also provides a careers section where qualified individuals and apprentices can apply to join Mr David Adjei's team.
+
+2. Problem Statement
+
+Before having a dedicated website, customers primarily depended on phone calls and direct communication to enquire about services and arrange appointments.
+
+This created several challenges:
+
+- Customers had no central online platform to explore available services.
+- Booking required lengthy phone conversations.
+- Multiple service requests and recurring appointments were difficult to organise.
+- Customers had no convenient way to prepare structured quotation requests.
+- Job applicants had no dedicated online application platform.
+- The business lacked a central online presence to showcase its experience and professionalism.
+
+The Solution
+
+I developed a website that brings these essential business activities together in one accessible platform.
+
+Customers can explore services, submit booking details, request quotations, download booking documents and communicate through WhatsApp or email.
+
+3. Target Audience
+
+The website serves:
+
+1. Homeowners: People requiring leak repairs, bathroom installations, water heater repairs and other plumbing services.
+2. Landlords and Tenants: Individuals requiring plumbing maintenance, repiping and regular servicing.
+3. Builders and Contractors: Construction professionals requiring house piping, drainage, borehole drilling and water treatment.
+4. Businesses and Institutions: Offices, schools, churches and other organisations requiring water system installations and maintenance.
+5. Job Seekers: Plumbers, apprentices, electricians, solar technicians and water treatment technicians.
+6. Business Owner: Mr David Adjei, who benefits from a professional online presence and a more organised customer enquiry and recruitment process.
+
+4. Website Pages and Functionality
+
+The website contains seven dedicated pages.
+
+1. Home Page — "index.html"
+
+- Introduces PlumbNet H2O Engineering.
+- Identifies Mr David Adjei as the business owner.
+- Highlights over two decades of experience.
+- Presents the company's Sales, Installation and Maintenance services.
+- Provides direct WhatsApp booking and telephone contact.
+- Establishes trust through business information and service highlights.
+
+2. Services Page — "services.html"
+
+Features eight service categories:
+
+1. Leak Repair
+2. WC & Bathroom
+3. Full House Piping
+4. Blocked Pipes
+5. Borehole Drilling
+6. Water Treatment
+7. Water Heaters
+8. Solar, Electrical, Drainage & Construction
+
+Interactive functionality: Each service includes a booking button that redirects customers to the booking page with the selected service automatically populated.
+
+3. Quote Page — "quote.html"
+
+Allows customers to prepare quotation requests by selecting:
+
+- Required service.
+- Job urgency: Normal, Urgent or Emergency.
+
+The quotation request can then be sent through WhatsApp.
+
+The website clearly communicates that final pricing is determined after inspection and confirmed before work begins.
+
+How the company works:
+
+Book → Confirm → Inspection & Quote → Fix → Test & Clean Up → Pay.
+
+4. Booking Page — "booking.html"
+
+The central customer booking platform.
+
+Booking information:
+
+- Customer name.
+- Phone number.
+- Location.
+- Multiple service selection.
+- Job urgency.
+- Preferred date.
+- Booking frequency.
+- Additional dates or weeks.
+- Problem description.
+
+Scheduling options:
+
+- One-time booking.
+- Multiple dates.
+- Every week.
+- Every two weeks.
+- Monthly maintenance.
+
+Customers can request several services in one booking and specify multiple appointment dates.
+
+Booking output options:
+
+- Download booking document.
+- Print booking details or save them as PDF.
+- Send booking through WhatsApp.
+- Send booking through email.
+
+Email requests are pre-filled for "plumbnet10@gmail.com".
+
+5. Careers Page — "careers.html"
+
+Provides an online application platform for individuals interested in joining Mr David Adjei's team.
+
+Available positions:
+
+- Plumber.
+- Plumber Apprentice / Helper.
+- Electrician.
+- Solar Technician.
+- Borehole / Water Treatment Technician.
+
+Application fields:
+
+- Full name.
+- Phone number.
+- Preferred role.
+- Work experience.
+- Location.
+- Skills.
+
+Applicants can download their application document, print it as PDF, or send their application through WhatsApp and email.
+
+6. FAQ Page — "faq.html"
+
+Provides answers to frequently asked customer questions, including:
+
+- How much do your services cost?
+- Do you sell plumbing materials?
+- Do you provide emergency services?
+- Which areas do you serve?
+- How can I book a service?
+- Do you recruit workers?
+
+This helps customers find important information without having to make repeated enquiries.
+
+7. Contact Page — "contact.html"
+
+Displays the company's essential contact information.
+
+Contact Detail| Information
+Owner| Mr David Adjei
+Phone| 0244 993 997
+Email| plumbnet10@gmail.com
+Location| Accra, Ghana
+Services| Sales, Installation & Maintenance
+Experience| Over 2 Decades
+
+Customers can contact the business through telephone, WhatsApp or email.
+
+5. Key Features
+
+Customer Features
+
+- Seven separate website pages.
+- Responsive, mobile-first interface.
+- Multi-service booking.
+- Multiple-date and recurring bookings.
+- Online quotation requests.
+- Automatic service selection from the services page.
+- Booking document generation.
+- Job application document generation.
+- Print-to-PDF functionality.
+- WhatsApp integration.
+- Email integration.
+- Emergency contact option.
+- Frequently Asked Questions.
+- Direct business contact information.
+
+Business Features
+
+- Professional online presence for Mr David Adjei.
+- Organised customer booking information.
+- Structured service enquiries.
+- Online recruitment applications.
+- Search engine optimisation foundations.
+- Sitemap and robots.txt.
+- Lightweight frontend architecture.
+- No backend infrastructure required for the current implementation.
+
+Important Design Decision
+
+A chatbot was intentionally excluded.
+
+Customers communicate directly with real people through WhatsApp, telephone and email rather than interacting with an automated chatbot.
+
+6. Technologies Used
+
+Technology| Purpose
+HTML5| Website structure and content
+CSS3| Styling, layouts and responsive design
+JavaScript| Interactive functionality and booking logic
+WhatsApp "wa.me"| Direct customer communication
+Mailto| Pre-filled email requests
+Blob API| Document generation and downloads
+Browser Print API| Printing and PDF output
+Vercel| Website hosting and deployment
+GitHub| Source code management
+SEO| Search engine optimisation foundations
+
+7. Project Architecture
+
+The website follows a frontend-only architecture.
+
+PlumbNet/
+│
+├── index.html
+├── services.html
+├── quote.html
+├── booking.html
+├── careers.html
+├── faq.html
+│
+├── contact.html
+├── sitemap.xml
+├── robots.txt
+│
+├── css/
+│   └── styles.css
+│
+├── js/
+│   └── script.js
+│
+└── assets/
+    └── images/
+
+Note: The directory structure above illustrates the intended organisation; actual filenames and folders should match the repository.
+
+8. How to Run Locally
+
+You can run this project locally without installing a backend or database.
+
+Step 1: Clone the repository
+
+git clone https://github.com/Philemon-Osae/Plumbnet.git
+
+Step 2: Open the project
+
+cd Plumbnet
+
+Step 3: Run the website
+
+Open "index.html" in your browser, or use the Live Server extension in Visual Studio Code.
+
+No database configuration or backend environment variables are required for the current frontend implementation.
+
+9. Deployment
+
+The website is hosted on Vercel and its source code is maintained on GitHub.
+
+- Live Website: https://plumbnet.vercel.app
+- GitHub Repository: https://github.com/Philemon-Osae/Plumbnet
+
+10. Future Improvements
+
+The project has room for further development as the business grows.
+
+Potential improvements include:
+
+- Online payment integration.
+- Customer booking management dashboard.
+- Administrative dashboard for Mr David Adjei.
+- Backend database for storing bookings and applications.
+- Customer reviews and testimonials.
+- Gallery showcasing completed projects.
+- Service pricing and packages.
+- Dedicated About the Owner page.
+- Booking confirmation notifications.
+- Customer booking history and tracking.
+
+These are proposed future enhancements, not features currently claimed as implemented.
+
+11. Developer
+
+Philemon Osae-Hienno Kodua
+
+Web Application Development Student | Frontend Developer
+
+This project demonstrates practical experience in building responsive business websites, developing interactive frontend functionality, integrating communication channels and solving real-world business problems through web technologies.
+
+- GitHub: https://github.com/Philemon-Osae
+- Project Repository: https://github.com/Philemon-Osae/Plumbnet
+
+12. Project Summary
+
+PlumbNet H2O Engineering is a professional, mobile-friendly, multi-page business website developed by Philemon Osae-Hienno Kodua for Mr David Adjei, owner of PlumbNet H2O Engineering in Accra, Ghana.
+
+The platform enables customers to explore plumbing and engineering services, request quotations, book multiple services across different dates, generate booking documents and communicate directly with the business.
+
+It also provides an online recruitment platform for individuals interested in joining Mr David Adjei's team.
+
+Built to give PlumbNet a stronger digital presence and make accessing its services easier.
 
 ---
 
-## 🚀 Run Locally
+Developed with HTML, CSS and JavaScript.
 
-```bash
-# Clone
-git clone https://github.com/YOUR-USERNAME/plumbnet-h2o-engineering.git
-cd plumbnet-h2o-engineering
-
-# Open — just double-click index.html
-# or serve:
-npx serve .
-Open `http://localhost:3000`
-
----
-
-## 🌐 Deploy (Netlify)
-
-1. Push to GitHub
-2. Netlify → *Add new site → Import an existing project* → pick repo
-3. Build command: _(empty)_ — Publish directory: `.`
-4. Deploy → live in ∼30 sec
-
-*Remove Netlify badge:*
-Netlify → Site → Site configuration → General → Site details → uncheck "Show Netlify badge" → Save.  
-(CSS backup already hides any injected badge.)
-
----
-
-## ⚙️ Configuration
-
-### WhatsApp number
-Search `script.js` + `index.html` for:
-233244993997
-Replace with new number if e change. Display format `0244 993 997` dey for HTML.
-
-### DOC / PDF — How e really work
-- DOC: `downloadDoc()` in `script.js` → creates `.doc` via Blob (opens in Word / Google Docs)
-- PDF: `printOnly()` in `script.js` + `@media print` in `style.css` → prints *only* `#print-area` (the booking / application). Everything else `display:none` for print, so no blank pages.
-- `window.print()` is called, then `afterprint` clears `#print-area` — so phone no go capture blank.
-- WhatsApp: sends *details as text only*. User attaches DOC themselves inside WhatsApp. Never promise "Sent as DOC" on WhatsApp.
-- Booking fields: Name, Phone, Location, Service, Urgency, Date, Details
-- Application fields: Name, Phone, Role, Experience, Location, Skills
-
-### Water animation
-- Ripple: `heroEl.addEventListener("pointerdown")` in `script.js` — ignores taps on buttons/links
-- Wave + bubbles: `.hero-wave`, `.bubbles` in `style.css` — Hero only, `prefers-reduced-motion` dey respect am
-- To make ripple bigger/smaller: change `ripple.style.width = "110px"` in `script.js`
-- To off water completely: remove `<canvas id="waterCanvas">`, `.hero-wave`, `.bubbles` from `index.html`
-
-### Bot training
-Edit `KNOW` array in `script.js`:
-{ keys: ["keyword"], answer: "Your answer..." }
-Bot matches *whole words only* via `matchesWholeWord()` with `\b` boundaries.  
-Add plural / -ing forms: e.g. `["leak","leaks","leaking","burst"]`, `["blocked","choke","choked","drain","toilet","wc","bathroom"]` — so `my pipe is leaking` and `WC & Bathroom` button go work.
-
-### Areas & Availability — Honest claims only
-- *Serve:* All parts of Accra only. No "Outside Accra" option.
-- *Availability:* "Call to Confirm Availability" — no "Available Today", no "Same-Day" promise.
-- *No licensed claim* unless client confirms.
-- *"Clean site, tested before we leave"* — ask client to confirm before launch. If he say no, delete that tag.
-
----
-
-## 📱 Sections
-#	Section	ID
-1	Hero — water, CTA, stats	`#home`
-2	About — 20+ years, trust tags	`#about`
-3	Services — 8 cards	`#services`
-4	Request a Quote	`#quote`
-5	Booking — DOC Copy + WhatsApp Details	`#booking`
-6	Careers — DOC Copy + WhatsApp Details	`#careers`
-7	FAQ	`#faq`
-8	Contact	`#contact`
----
-
-## 🎨 Colours
-Name	Hex
-Blue	`#0A4AA3`
-Blue dark	`#07367A`
-Blue light	`#2E7CF6`
-Blue soft bg	`#E6F0FF`
-Page bg	`#F6F9FF`
-Text	`#0B1A2E`
-Fonts: _Instrument Serif_ (headings) + _Instrument Sans_ (body) + _IBM Plex Mono_ (tags).
-
----
-
-## ✅ Checklist before launch
-
-- [ ] WhatsApp number correct (0244 993 997)
-- [ ] Client confirm: "Clean site, tested before we leave" — keep or delete?
-- [ ] Test Booking DOC download on Android + iPhone
-- [ ] Test Booking WhatsApp send — message dey format well? + attach DOC yourself test
-- [ ] Test Print This Booking as PDF on real phone — only booking, no blank pages
-- [ ] Test Application DOC + WhatsApp + PDF same way
-- [ ] Test Quote → Send Quote Request on WhatsApp
-- [ ] Tap Hero → ripple dey show?
-- [ ] Bot: type `this` → no greeting, `know` → no emergency, `my pipe is leaking` → leak answer, tap `WC & Bathroom` → bathroom answer
-- [ ] Search page for "Same-Day", "Available Today", "Licensed", "Outside Accra", "Online" — 0 results
-- [ ] Netlify badge off
-- [ ] Call button `tel:0244993997` dey work?
-
----
-
-## 👷 Built by
-
-https://philemon-portfolio-ten.vercel.app — Senior Software Developer
-
-© 2026 PlumbNet H2O Engineering. All rights reserved. · Accra, Ghana.
-
-**Wetin change from the old README you paste:**
-- `Quote Calculator → instant estimate` ❌ → `Request a Quote → no fake price` ✅
-- `Booking Form — sent as DOC / PDF` ❌ → `DOC Copy + WhatsApp Details (attach yourself)` ✅
-- `Print / Save as PDF → phone Print` ❌ → `Print This Booking as PDF → only booking, no blank pages` ✅
-- `Emergency → call now` ❌ → `call now to check availability` ✅
-- `Bot — trained` → add whole-word + `leaking`, `wc`, `bathroom` fix ✅
-- Add **Areas & Availability** honest-claims section + **Clean site — ask client** ✅
-- Assistant header: `Online` comot ✅
+Your Water Systems. Our Expertise. Reliable Solutions.
