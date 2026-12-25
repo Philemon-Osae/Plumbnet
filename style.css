@@ -21,7 +21,12 @@ button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:t
 .intro{max-width:620px;margin:18px auto;color:#E6F0FF;font-size:15px}
 .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:48px;padding:13px 25px;border:1px solid transparent;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
-.dark-btn{background:#fff;color:var(--blue)}.dark-btn:hover{background:#E6F0FF}.outline{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}.outline:hover{border-color:#fff}.outline-dark{border-color:var(--blue);background:#fff;color:var(--blue)}.green-btn{background:#25D366;color:#071D0E}
+/* FIX 1: Hero dark-btn = white on blue. Card dark-btn = BLUE on white — visible */
+.dark-btn{background:#fff;color:var(--blue)}
+.dark-btn:hover{background:#E6F0FF}
+.card .dark-btn{background:var(--blue);color:#fff}
+.card .dark-btn:hover{background:var(--blue-dark)}
+.outline{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}.outline:hover{border-color:#fff}.outline-dark{border-color:var(--blue);background:#fff;color:var(--blue)}.green-btn{background:#25D366;color:#071D0E}
 .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:600px;margin:32px auto 0}.hero-stats div{padding:14px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.08)}.hero-stats strong{display:block;font:400 24px "Instrument Serif",serif}.hero-stats span{font-size:11px;color:#D9E6F7}
 .hero-socials{margin-top:22px;color:#D9E6F7;font-size:12px;font-weight:700}
 .wrap{width:min(1120px,100%);padding:40px 24px;margin:auto}.section{scroll-margin-top:calc(var(--header-height) + 20px)}
@@ -66,6 +71,16 @@ iframe[src*="netlify"]{display:none !important}
 @keyframes bubbleUp{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-640px);opacity:0}}
 .tap-ripple{position:absolute;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;pointer-events:none;z-index:3;transform:translate(-50%,-50%) scale(.2);opacity:.9;animation:rippleOut .9s ease-out forwards}
 @keyframes rippleOut{to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+/* FIX 2: PRINT — only #print-area prints, whole site hidden */
+#print-area{display:none}
+@media print{
+  body *{visibility:hidden}
+  #print-area, #print-area *{visibility:visible}
+  #print-area{display:block;position:absolute;left:0;top:0;width:100%;padding:24px;font-family:Arial,sans-serif;color:#111}
+  #print-area h2{font-size:22px;margin-bottom:12px;color:#0A4AA3}
+  #print-area p{margin:6px 0;font-size:14px}
+  #print-area hr{margin:14px 0}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero-wave svg,.bubbles span{animation:none!important}}
 @media(max-width:900px){.navbar{padding:0 22px}.nav-links{gap:12px}.about-grid{grid-template-columns:.7fr 1.3fr}.contact-card{gap:22px}}
 @media(max-width:760px){:root{--header-height:66px}.navbar{min-height:var(--header-height);padding:0 18px}.menu-toggle{display:flex}.nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;gap:0;padding:10px 18px 20px;border-bottom:1px solid var(--card-border);background:#fff;opacity:0;visibility:hidden;transform:translateY(-10px);z-index:1001;max-height:calc(100dvh - var(--header-height));overflow-y:auto}.nav-links.open{opacity:1;visibility:visible;transform:none}.nav-links>a{padding:13px 8px;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px;min-height:48px;display:flex;align-items:center}.nav-links .nav-book{margin-top:12px;text-align:center}.hero{min-height:680px;padding:80px 20px 90px}.wrap{padding:30px 18px}.about-grid{grid-template-columns:1fr}.about-visual{min-height:220px}.services-grid{gap:12px}.service-card{padding:20px}.contact-card{grid-template-columns:1fr}.faq-card{padding:8px 18px}.hero-stats{grid-template-columns:1fr}}
