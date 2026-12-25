@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP = "233244993997";
   const EMAIL = "plumbnet10@gmail.com";
 
+  // Mobile menu
   const menuToggle = $("#menuToggle");
   const navLinks = $("#navLinks");
   if (menuToggle && navLinks) {
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $$("a", navLinks).forEach(a => a.addEventListener("click", closeMenu));
   }
 
+  // Auto-tick service(s) from services.html link
   const params = new URLSearchParams(location.search);
   if (params.get("service")) {
     const wanted = params.get("service").split(",").map(s => s.trim());
@@ -27,10 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Back to top
   const toTop = $("#toTop");
   window.addEventListener("scroll", () => { if (toTop) toTop.classList.toggle("show", window.scrollY > 400); });
   if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
+  // QUOTE PAGE
   let lastQuote = "";
   const quoteBtn = $("#quoteBtn");
   if (quoteBtn) quoteBtn.addEventListener("click", () => {
@@ -44,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello PlumbNet H2O, I want a quote.\n\nQuote request: ${lastQuote || "Not prepared yet"}\n\nPlease call me back.`)}`, "_blank");
   });
 
+  // Download as .doc - used for Careers only
   function downloadDoc(filename, title, lines) {
     const header = `${title}\nPlumbNet H2O Engineering — Accra, Ghana\nWhatsApp: 0244 993 997 | Email: ${EMAIL}\nDate: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}\n\n`;
     const body = lines.join("\n");
@@ -57,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
+  // BOOKING - Get text
   function getBookingText() {
     const picked = [...document.querySelectorAll("#bkServices input:checked")].map(c => c.value);
     const serviceLine = picked.length ? picked.join(", ") : "Not selected";
@@ -75,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
   }
 
+  // CAREERS - Get text
   function getApplyText() {
     return [
       `Name: ${$("#apName").value || "-"}`,
@@ -86,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
   }
 
+  // Print only - used for Careers only
   function printOnly(title, lines) {
     const area = $("#print-area");
     if (!area) { window.print(); return; }
@@ -94,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("afterprint", () => { const a = $("#print-area"); if (a) a.innerHTML = ""; });
 
+  // BOOKING validation
   function bookingValid() {
     if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return false; }
     const picked = [...document.querySelectorAll("#bkServices input:checked")];
@@ -101,41 +110,87 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
-  // NEW PDF GENERATION
+  // NEW - PROPER NICE PDF - Booking only
   function generateBookingPDF() {
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
-    const lines = getBookingText();
-    doc.setFontSize(18);
-    doc.text("PLUMBNET H2O - BOOKING REQUEST", 14, 18);
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+    // Header Bar
+    doc.setFillColor(7, 26, 46);
+    doc.rect(0, 0, 210, 38, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(22);
+    doc.text("PlumbNet", 14, 16);
+    doc.setFontSize(9);
+    doc.setTextColor(94, 234, 212);
+    doc.text("H2O ENGINEERING", 14, 22);
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.text("BOOKING REQUEST", 150, 16);
+    doc.text("Accra, Ghana", 150, 22);
+    doc.text("0244 993 997", 150, 28);
+
+    // Title
+    doc.setTextColor(7, 26, 46);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("Booking Details", 14, 50);
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(11);
-    doc.text("PlumbNet H2O Engineering - Accra, Ghana", 14, 26);
-    doc.text("WhatsApp: 0244 993 997 | Email: plumbnet10@gmail.com", 14, 32);
-    doc.text("Date: " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 14, 38);
-    doc.line(14, 42, 196, 42);
-    let y = 52;
+    doc.setTextColor(91, 107, 128);
+    doc.text("Date: " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 14, 57);
+
+    // Line
+    doc.setDrawColor(14, 165, 160);
+    doc.setLineWidth(0.8);
+    doc.line(14, 62, 196, 62);
+
+    // Body - Big and Clean
+    const lines = getBookingText();
+    let y = 72;
+    doc.setTextColor(14, 30, 50);
     lines.forEach(line => {
-      const wrapped = doc.splitTextToSize(line, 180);
-      doc.text(wrapped, 14, y);
-      y += wrapped.length * 7 + 3;
+      const parts = line.split(": ");
+      const label = parts[0] + ":";
+      const value = parts.slice(1).join(": ") || "-";
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text(label, 14, y);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(12);
+      const wrapped = doc.splitTextToSize(value, 115);
+      doc.text(wrapped, 65, y);
+      y += Math.max(wrapped.length * 7, 10) + 4;
+      doc.setDrawColor(220, 227, 234);
+      doc.setLineWidth(0.3);
+      doc.line(14, y, 196, y);
+      y += 6;
     });
-    doc.line(14, y + 4, 196, y + 4);
-    doc.text("Final price after inspection. Thank you for choosing PlumbNet.", 14, y + 12);
+
+    // Footer
+    y += 4;
+    doc.setFillColor(230, 247, 246);
+    doc.rect(14, y, 182, 22, "F");
+    doc.setTextColor(7, 26, 46);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("Thank you for choosing PlumbNet H2O Engineering.", 18, y + 9);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.text("Final price after inspection. We will call you to confirm.", 18, y + 16);
+    doc.setTextColor(91, 107, 128);
+    doc.setFontSize(9);
+    doc.text("PlumbNet H2O Engineering  |  GE-177-3880, Ashongman, Accra  |  plumbnet10@gmail.com", 14, 282);
     return doc;
   }
 
+  // BOOKING buttons - NO Send PDF, NO Print, NO Doc
   const bkDownloadPdf = $("#bkDownloadPdf");
   if (bkDownloadPdf) bkDownloadPdf.addEventListener("click", () => {
     if (!bookingValid()) return;
     generateBookingPDF().save("PlumbNet-Booking.pdf");
-  });
-
-  const bkSendPdf = $("#bkSendPdf");
-  if (bkSendPdf) bkSendPdf.addEventListener("click", () => {
-    if (!bookingValid()) return;
-    generateBookingPDF().save("PlumbNet-Booking.pdf");
-    const msg = `Hello PlumbNet H2O, I want to book.\n\n${getBookingText().join("\n")}\n\nI have also downloaded my booking as PDF and will attach it here. Please confirm.`;
-    setTimeout(() => { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank"); }, 600);
   });
 
   const bkSend = $("#bkSend");
@@ -143,12 +198,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!bookingValid()) return;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello PlumbNet H2O, I want to book.\n\n${getBookingText().join("\n")}\n\nPlease confirm.`)}`, "_blank");
   });
+
   const bkEmail = $("#bkEmail");
   if (bkEmail) bkEmail.addEventListener("click", () => {
     if (!bookingValid()) return;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("PlumbNet Booking Request — " + $("#bkName").value)}&body=${encodeURIComponent(`Hello PlumbNet H2O, I want to book.\n\n${getBookingText().join("\n")}\n\nPlease confirm.`)}`;
   });
 
+  // CAREERS buttons
   function applyValid() {
     if (!$("#apName").value || !$("#apPhone").value) { alert("Please fill Name and Phone first."); return false; }
     return true;
