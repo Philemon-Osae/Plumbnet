@@ -25,13 +25,13 @@
 </nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-content">
-<p class="hero-label"><span class="status-dot"></span>Available Today · Accra, Ghana · Emergency Repairs</p>
+<p class="hero-label"><span class="status-dot"></span>Accra, Ghana · Call to Confirm Availability</p>
 <h1>Water, done<br>right.</h1>
 <p class="sub">PlumbNet H2O Engineering · Sales · Installation · Maintenance</p>
 <p class="tag" id="rotatingTag">Over 2 Decades of Plumbing</p>
 <p class="intro">Over 2 decades in both traditional and modern plumbing. From leak repair and full house piping to borehole drilling, water treatment and solar — one team, clean work, no wahala.</p>
 <div class="buttons"><a class="btn dark-btn" href="https://wa.me/233244993997?text=Hi%20PlumbNet%20H2O%20—%20I%20need%20a%20plumber." target="_blank" rel="noopener noreferrer">Book on WhatsApp ↗</a><a class="btn outline" href="tel:0244993997">Call 0244 993 997</a></div>
-<div class="hero-stats"><div><strong>20+</strong><span>Years Experience</span></div><div><strong>2</strong><span>Traditional + Modern</span></div><div><strong>Same-Day</strong><span>Emergency Response*</span></div></div>
+<div class="hero-stats"><div><strong>20+</strong><span>Years Experience</span></div><div><strong>2</strong><span>Traditional + Modern</span></div><div><strong>Accra</strong><span>All Parts of Accra</span></div></div>
 <div class="hero-socials"><span>Sales · Installation · Maintenance</span><br><span style="font-weight:400;font-size:11px;opacity:.8">Tap the blue background — feel the water</span></div>
 </div>
 <canvas id="waterCanvas" aria-hidden="true"></canvas>
@@ -45,7 +45,7 @@
 <p><strong>PlumbNet H2O Engineering</strong> is a plumbing company in Accra, Ghana with over 2 decades of experience in both traditional and modern plumbing.</p>
 <p>We do sales, installation and maintenance — so you no need to call 3 different people. We sell the right parts, install am well, and come back to maintain am.</p>
 <p>From a small leak to a full house, borehole or solar water system — we plan am, install am, test am, and hand over clean.</p>
-<div class="about-tags"><span>✓ Licensed-quality work</span><span>✓ Clean site, tested before we leave</span><span>✓ Clear quote before work starts</span></div></div></div></section>
+<div class="about-tags"><span>✓ Over 2 decades of experience</span><span>✓ Clean site, tested before we leave</span><span>✓ Clear quote before work starts</span></div></div></div></section>
 
 <section class="section wrap" id="services"><div class="section-heading"><h2>What we do.</h2><p>Pick your problem — we go fix am.</p></div>
 <div class="services-grid">
@@ -58,65 +58,66 @@
 <article class="card service-card"><span class="service-tag modern">Modern</span><h3>Water Heaters</h3><p>Electric & solar water heaters — sales, installation, repair & maintenance.</p><a href="#booking" class="service-link">Book heater ↗</a></article>
 <article class="card service-card"><span class="service-tag modern">Modern</span><h3>Solar · Electrical · Drainage · Construction</h3><p>Solar water systems, electrical for pumps & heaters, drainage, and plumbing for construction projects.</p><a href="#booking" class="service-link">Book project ↗</a></article>
 </div>
-<div class="availability-card"><span class="status-dot"></span><div><strong>Emergency? Call now — 0244 993 997</strong><p>Leak, burst pipe, no water, blocked WC — call or WhatsApp. We go respond as fast as possible.</p></div></div></section>
+<div class="availability-card"><span class="status-dot"></span><div><strong>Emergency? Call now — 0244 993 997</strong><p>Leak, burst pipe, no water, blocked WC — call or WhatsApp to check availability.</p></div></div></section>
 
-<section class="section wrap" id="quote"><div class="section-heading"><h2>Instant estimate.</h2><p>Get a rough estimate in 10 seconds. Final price after inspection.</p></div>
+<section class="section wrap" id="quote"><div class="section-heading"><h2>Request a quote.</h2><p>Tell us your job. We go call you back with a quote after we understand the work.</p></div>
 <div class="card">
-<h3>Quote Calculator</h3><p class="kit-hint">Pick job + location. E go give estimate. Send am on WhatsApp for confirmation.</p>
-<div class="metro-controls"><select id="quoteJob"><option value="leak">Leak Repair</option><option value="wc">WC / Bathroom</option><option value="piping">Full House Piping</option><option value="blocked">Blocked Pipes</option><option value="borehole">Borehole Drilling</option><option value="treatment">Water Treatment</option><option value="heater">Water Heater</option><option value="solar">Solar / Electrical</option><option value="drainage">Drainage / Construction</option></select><select id="quoteLocation"><option value="accra">Within Accra</option><option value="outside">Outside Accra</option></select><select id="quoteUrgency"><option value="normal">Normal — This week</option><option value="urgent">Urgent — Today / Tomorrow</option><option value="emergency">Emergency — Now</option></select><button id="quoteBtn" class="btn dark-btn" type="button">Get Estimate</button></div>
-<p id="quoteResult" class="kit-hint" style="margin-top:14px">Estimate will show here. Final price after inspection.</p>
-<button id="quoteSend" class="btn dark-btn" type="button" style="margin-top:10px">Send Estimate on WhatsApp ↗</button>
+<h3>Request a Quote</h3><p class="kit-hint">Pick job + area in Accra + urgency. E go prepare a quote request — no fake price here. Final price after inspection.</p>
+<div class="metro-controls"><select id="quoteJob"><option value="leak">Leak Repair</option><option value="wc">WC / Bathroom</option><option value="piping">Full House Piping</option><option value="blocked">Blocked Pipes</option><option value="borehole">Borehole Drilling</option><option value="treatment">Water Treatment</option><option value="heater">Water Heater</option><option value="solar">Solar / Electrical</option><option value="drainage">Drainage / Construction</option></select><select id="quoteLocation"><option value="accra">Accra — All Parts</option></select><select id="quoteUrgency"><option value="normal">Normal — This week</option><option value="urgent">Urgent — Today / Tomorrow</option><option value="emergency">Emergency — Call to confirm</option></select><button id="quoteBtn" class="btn dark-btn" type="button">Prepare Quote Request</button></div>
+<p id="quoteResult" class="kit-hint" style="margin-top:14px">Your quote request will show here. Final price after inspection.</p>
+<button id="quoteSend" class="btn dark-btn" type="button" style="margin-top:10px">Send Quote Request on WhatsApp ↗</button>
 <h3 style="margin-top:28px">How we work</h3><p class="kit-hint">1. You book → 2. We call to confirm → 3. Inspection & clear quote → 4. We fix / install → 5. We test & clean up → 6. You pay & get maintenance advice.</p>
 </div></section>
 
-<section class="section wrap" id="booking"><div class="section-heading"><h2>Book a plumber.</h2><p>Fill am — e go download as DOC for you, and send to PlumbNet on WhatsApp.</p></div>
+<section class="section wrap" id="booking"><div class="section-heading"><h2>Book a plumber.</h2><p>Fill am — download your DOC copy, then send details on WhatsApp.</p></div>
 <div class="card">
-<h3>Booking Form — Sent as DOC / PDF</h3><p class="kit-hint">Fill the form, tap “Download Booking DOC” to get your copy, then tap “Send on WhatsApp” to send am straight to PlumbNet.</p>
+<h3>Booking Form — DOC Copy + WhatsApp Details</h3><p class="kit-hint"><strong>How e work (honest):</strong> 1. Fill form → 2. Download Booking DOC for your copy → 3. Tap Send on WhatsApp to send the details as text → 4. Attach the DOC file yourself inside WhatsApp if you want PlumbNet to have the file. WhatsApp no fit auto-attach file from website.</p>
 <form id="bookingForm">
 <label class="field">Your name <input id="bkName" type="text" placeholder="Your full name" required></label>
 <label class="field">Phone / WhatsApp <input id="bkPhone" type="tel" placeholder="e.g. 0244 000 000" required></label>
-<label class="field">Location / Address <input id="bkLocation" type="text" placeholder="Area, town, house / site address" required></label>
-<div class="metro-controls"><select id="bkService"><option>Leak Repair</option><option>WC & Bathroom</option><option>Full House Piping</option><option>Blocked Pipes</option><option>Borehole Drilling</option><option>Water Treatment</option><option>Water Heater</option><option>Solar</option><option>Electrical</option><option>Drainage</option><option>Construction Plumbing</option><option>Sales — Buy Parts / Equipment</option><option>Maintenance / Servicing</option></select><select id="bkUrgency"><option>Normal — This week</option><option>Urgent — Today / Tomorrow</option><option>Emergency — Now</option></select><input id="bkDate" type="date"></div>
+<label class="field">Location / Address <input id="bkLocation" type="text" placeholder="Area in Accra, house / site address" required></label>
+<div class="metro-controls"><select id="bkService"><option>Leak Repair</option><option>WC & Bathroom</option><option>Full House Piping</option><option>Blocked Pipes</option><option>Borehole Drilling</option><option>Water Treatment</option><option>Water Heater</option><option>Solar</option><option>Electrical</option><option>Drainage</option><option>Construction Plumbing</option><option>Sales — Buy Parts / Equipment</option><option>Maintenance / Servicing</option></select><select id="bkUrgency"><option>Normal — This week</option><option>Urgent — Today / Tomorrow</option><option>Emergency — Call to confirm</option></select><input id="bkDate" type="date"></div>
 <label class="field">Describe the problem <textarea id="bkDetails" rows="4" placeholder="e.g. Kitchen sink dey leak, WC no dey flush, I want borehole for new house..."></textarea></label>
-<div class="metro-controls"><button id="bkDoc" class="btn dark-btn" type="button">Download Booking DOC ↓</button><button id="bkPdf" class="btn outline-dark" type="button">Print / Save as PDF 🖨</button><button id="bkSend" class="btn green-btn" type="button">Send Booking on WhatsApp ↗</button></div>
-<p class="kit-hint">DOC = Word document you fit keep / forward. PDF = Print → Save as PDF for your phone.</p>
+<div class="metro-controls"><button id="bkDoc" class="btn dark-btn" type="button">Download Booking DOC ↓</button><button id="bkPdf" class="btn outline-dark" type="button">Print This Booking as PDF 🖨</button><button id="bkSend" class="btn green-btn" type="button">Send Booking Details on WhatsApp ↗</button></div>
+<p id="bkHint" class="kit-hint">DOC = Word document you fit keep / forward. PDF = only this booking, not the whole site.</p>
 </form>
 </div></section>
 
-<section class="section wrap" id="careers"><div class="section-heading"><h2>Join PlumbNet.</h2><p>We dey train and hire. Apply — e go send as DOC / PDF same way.</p></div>
+<section class="section wrap" id="careers"><div class="section-heading"><h2>Join PlumbNet.</h2><p>We dey hire. Apply — download DOC copy + send details on WhatsApp.</p></div>
 <div class="card">
-<h3>Job Application — Sent as DOC / PDF</h3>
+<h3>Job Application — DOC Copy + WhatsApp Details</h3>
 <div class="roles"><span>Plumber</span><span>Plumber Apprentice / Helper</span><span>Electrician</span><span>Solar Technician</span><span>Borehole / Water Treatment Technician</span></div>
 <form id="applyForm">
 <label class="field">Your name <input id="apName" type="text" placeholder="Full name" required></label>
 <label class="field">Phone / WhatsApp <input id="apPhone" type="tel" placeholder="e.g. 0244 000 000" required></label>
-<div class="metro-controls"><select id="apRole"><option>Plumber</option><option>Plumber Apprentice / Helper</option><option>Electrician</option><option>Solar Technician</option><option>Borehole / Water Treatment Technician</option></select><select id="apExp"><option>0 — 1 year</option><option>2 — 5 years</option><option>5 — 10 years</option><option>10+ years / 2 decades</option></select><select id="apLocation"><option>Accra</option><option>Outside Accra</option></select></div>
+<div class="metro-controls"><select id="apRole"><option>Plumber</option><option>Plumber Apprentice / Helper</option><option>Electrician</option><option>Solar Technician</option><option>Borehole / Water Treatment Technician</option></select><select id="apExp"><option>0 — 1 year</option><option>2 — 5 years</option><option>5 — 10 years</option><option>10+ years / 2 decades</option></select><select id="apLocation"><option>Accra</option></select></div>
 <label class="field">Experience / Skills <textarea id="apSkills" rows="4" placeholder="e.g. I don do leak repair, WC installation, borehole pump... I fit work..."></textarea></label>
-<div class="metro-controls"><button id="apDoc" class="btn dark-btn" type="button">Download Application DOC ↓</button><button id="apPdf" class="btn outline-dark" type="button">Print / Save as PDF 🖨</button><button id="apSend" class="btn green-btn" type="button">Send Application on WhatsApp ↗</button></div>
-<p class="kit-hint">Same way as booking — DOC for your copy, WhatsApp to send to PlumbNet. Bring ID & proof of work when called.</p>
+<div class="metro-controls"><button id="apDoc" class="btn dark-btn" type="button">Download Application DOC ↓</button><button id="apPdf" class="btn outline-dark" type="button">Print This Application as PDF 🖨</button><button id="apSend" class="btn green-btn" type="button">Send Application Details on WhatsApp ↗</button></div>
+<p class="kit-hint">Same honest way: DOC for your copy, WhatsApp sends the details as text — attach DOC yourself inside WhatsApp if you want. Bring ID & proof of work when called.</p>
 </form>
 </div></section>
 
 <section class="section wrap" id="faq"><div class="section-heading"><h2>Questions.</h2><p>Everything customers usually ask.</p></div>
 <div class="card faq-card">
-<details><summary>How much do you charge?</summary><p>Price depends on job, materials and location. Use the Quote Calculator for estimate. We give clear final quote after inspection — before work starts.</p></details>
+<details><summary>How much do you charge?</summary><p>Price depends on job, materials and location in Accra. Send a Quote Request. We give clear final quote after inspection — before work starts.</p></details>
 <details><summary>Do you sell parts too?</summary><p>Yes. Sales, Installation, Maintenance. We sell pipes, fittings, WC, heaters, pumps, treatment systems — and install am for you.</p></details>
-<details><summary>Do you do emergency?</summary><p>Yes. Burst pipe, leak, blocked WC, no water — call 0244 993 997 or WhatsApp. Emergency jobs get priority.</p></details>
-<details><summary>Do you travel outside Accra?</summary><p>Yes. Accra is base, but we travel for borehole, construction and big jobs. Transport go show for quote.</p></details>
-<details><summary>How do I book?</summary><p>Fill the Booking Form on this page — download your DOC copy, then send on WhatsApp. Or call 0244 993 997 direct.</p></details>
+<details><summary>Do you do emergency?</summary><p>Call 0244 993 997 or WhatsApp to check availability. For burst pipe, turn off main valve first, then call.</p></details>
+<details><summary>Which areas do you serve?</summary><p>All parts of Accra. Tell us your area when you book, we go confirm.</p></details>
+<details><summary>How do I book?</summary><p>Fill the Booking Form — download your DOC copy, then send details on WhatsApp. Or call 0244 993 997 direct.</p></details>
 <details><summary>Do you hire?</summary><p>Yes. Apply for Plumber, Apprentice / Helper, Electrician, Solar Technician, Borehole / Water Treatment Technician via the Careers form.</p></details>
 </div></section>
 
 <section class="section wrap" id="contact"><div class="section-heading"><h2>Contact PlumbNet.</h2><p>Call, WhatsApp, or book — we go respond.</p></div>
-<div class="contact-card card"><div class="contact-main"><h3>Water problem?<br>We fix am today.</h3><p>For leak, WC, piping, blocked pipes, borehole, water treatment, heaters, solar, drainage and construction — talk to us.</p><a class="btn dark-btn contact-book" href="https://wa.me/233244993997?text=Hi%20PlumbNet%20H2O%20—%20I%20need%20a%20plumber." target="_blank" rel="noopener noreferrer">Quick Book on WhatsApp ↗</a></div>
+<div class="contact-card card"><div class="contact-main"><h3>Water problem?<br>Talk to us.</h3><p>For leak, WC, piping, blocked pipes, borehole, water treatment, heaters, solar, drainage and construction — talk to us.</p><a class="btn dark-btn contact-book" href="https://wa.me/233244993997?text=Hi%20PlumbNet%20H2O%20—%20I%20need%20a%20plumber." target="_blank" rel="noopener noreferrer">Quick Book on WhatsApp ↗</a></div>
 <div class="contact-details">
 <a href="tel:0244993997" class="contact-item"><span><small>Phone / WhatsApp</small><strong>0244 993 997</strong></span></a>
 <a href="https://wa.me/233244993997" target="_blank" rel="noopener noreferrer" class="contact-item"><span><small>WhatsApp</small><strong>Chat PlumbNet ↗</strong></span></a>
 <div class="contact-item"><span><small>Services</small><strong>Sales · Installation · Maintenance</strong></span></div>
-<div class="contact-item"><span><small>Location</small><strong>Accra, Ghana · Travels for jobs</strong></span></div>
+<div class="contact-item"><span><small>Location</small><strong>Accra, Ghana — All Parts</strong></span></div>
 <div class="contact-item"><span><small>Experience</small><strong>Over 2 Decades</strong></span></div>
 </div></div></section>
 </main>
+<div id="print-area" aria-hidden="true"></div>
 <button id="toTop" type="button" aria-label="Back to top">↑</button>
 <footer class="site-footer"><a href="#home" class="footer-brand">PlumbNet H2O Engineering.</a><p>Water, done right.</p><div class="footer-links"><a href="https://wa.me/233244993997" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:0244993997">Call</a><a href="#booking">Book</a><a href="#careers">Careers</a></div><p class="copyright">© 2026 PlumbNet H2O Engineering. All rights reserved. · Accra, Ghana.</p><p class="credit">Built by <a href="https://philemon-portfolio-ten.vercel.app" target="_blank" rel="noopener noreferrer">Philemon Osae</a></p></footer>
 <button id="pj-ai-btn" type="button" aria-label="Open PlumbNet assistant" aria-expanded="false" aria-controls="pj-ai-box">Book</button>
