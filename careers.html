@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join PlumbNet | Careers</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers | PlumbNet H2O Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="site-header"><nav class="navbar">
-<a href="index.html" class="nav-brand"><span class="brand-mark">H<sub>2</sub>O</span><span>PlumbNet <b>H2O Engineering</b></span></a>
-<button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
-<div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="services.html">Services</a><a href="quote.html">Quote</a><a href="booking.html">Book</a><a href="careers.html" class="active">Careers</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="booking.html" class="nav-book">Book Now ↗</a></div>
-</nav></header>
-<main><section class="section wrap"><div class="section-heading"><h2>Join PlumbNet.</h2><p>You want work for PlumbNet? Apply here — download PDF + send via WhatsApp or Email.</p></div>
-<div class="card"><h3>Job Application</h3>
-<div class="roles"><span>Plumber</span><span>Plumber Apprentice / Helper</span><span>Electrician</span><span>Solar Technician</span><span>Borehole / Water Treatment Technician</span></div>
-<form id="applyForm">
-<label class="field">Your name <input id="apName" type="text" placeholder="Full name" required></label>
-<label class="field">Phone / WhatsApp <input id="apPhone" type="tel" placeholder="e.g. 0244 000 000" required></label>
-<div class="metro-controls"><select id="apRole"><option>Plumber</option><option>Plumber Apprentice / Helper</option><option>Electrician</option><option>Solar Technician</option><option>Borehole / Water Treatment Technician</option></select><select id="apExp"><option>0 — 1 year</option><option>2 — 5 years</option><option>5 — 10 years</option><option>10+ years / 2 decades</option></select><select id="apLocation"><option>Accra</option></select></div>
-<label class="field">Experience / Skills <textarea id="apSkills" rows="4" placeholder="e.g. I don do leak repair, WC installation..."></textarea></label>
-<div class="metro-controls"><button id="apDoc" class="btn dark-btn" type="button">Download Application DOC ↓</button><button id="apPdf" class="btn outline-dark" type="button">Print as PDF 🖨</button><button id="apSend" class="btn green-btn" type="button">Send on WhatsApp ↗</button><button id="apEmail" class="btn outline-dark" type="button">Send via Email ✉️</button></div>
-<p class="kit-hint">Same honest way: DOC/PDF for your copy, WhatsApp/Email sends details as text — attach file yourself inside WhatsApp/Email if you want. Bring ID & proof of work when called.</p>
-</form></div></section></main>
+<div class="topbar"><div class="wrap topbar-inner"><span>Accra, Ghana — Serving All Parts of Accra</span><span class="topbar-links"><a href="tel:0244993997">Call: 0244 993 997</a><a href="https://wa.me/233244993997" target="_blank">WhatsApp Us</a></span></div></div>
+<header class="site-header"><nav class="navbar wrap">
+<a href="index.html" class="nav-brand"><span class="brand-mark">PN</span><span class="brand-text">PlumbNet <small>H2O ENGINEERING</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="nav-links" id="navLinks">
+<a href="index.html">Home</a><a href="services.html">Services</a><a href="quote.html">Get a Quote</a><a href="booking.html">Book</a><a href="careers.html" class="active">Careers</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="booking.html" class="nav-book">Book a Plumber →</a>
+</div></nav></header>
+<main>
+<section class="page-hero wrap"><p class="eyebrow">CAREERS</p><h1>Build your career with PlumbNet.</h1><p class="page-sub">Learn from over 20 years of experience. Work with a team that values clean work, honesty and skill.</p></section>
+<section class="section wrap"><div class="form-layout"><div class="card">
+<h3>Apply Now</h3>
+<label class="field">Full Name *<input id="apName" type="text" placeholder="Your full name"></label>
+<label class="field">Phone / WhatsApp *<input id="apPhone" type="tel" placeholder="Your phone number"></label>
+<div class="form-grid">
+<label class="field">Role Applied For<select id="apRole"><option>Plumber</option><option>Plumber Assistant / Apprentice</option><option>Borehole Technician</option><option>Water Treatment Technician</option><option>Electrician / Solar Technician</option><option>Driver / Logistics</option><option>Office / Customer Support</option></select></label>
+<label class="field">Experience<select id="apExp"><option>Less than 1 year</option><option>1 – 3 years</option><option>3 – 5 years</option><option>5+ years</option></select></label>
+</div>
+<label class="field">Location<input id="apLocation" type="text" placeholder="Where do you live in Accra?"></label>
+<label class="field">Experience / Skills<textarea id="apSkills" rows="4" placeholder="Tell us what you can do, what you have worked on, and what you want to learn."></textarea></label>
+<div class="btn-row"><button id="apSend" class="btn btn-primary" type="button">Send Application on WhatsApp →</button><button id="apEmail" class="btn btn-outline" type="button">Send by Email</button></div>
+<div class="btn-row"><button id="apDoc" class="btn btn-light" type="button">Download as Document</button><button id="apPdf" class="btn btn-light" type="button">Download / Print as PDF</button></div>
+</div>
+<aside class="card soft"><h3>Open Roles</h3><div class="roles"><span>Plumber</span><span>Apprentice</span><span>Borehole Technician</span><span>Treatment Technician</span><span>Solar Technician</span></div><p class="muted small">We train apprentices who are serious, punctual and willing to learn. Experience is an advantage, but attitude matters most.</p><hr><h3>What we look for</h3><ul class="check-list"><li>Honesty and punctuality</li><li>Clean and careful work</li><li>Respect for customers and their homes</li><li>Willingness to learn modern methods</li></ul></aside>
+</div></section></main>
 <div id="print-area"></div>
-<footer class="site-footer"><a href="index.html" class="footer-brand">PlumbNet H2O Engineering.</a><p>Water, done right.</p></footer>
-<script src="script.js"></script></body></html>
+<footer class="site-footer"><div class="wrap footer-grid"><div><a href="index.html" class="footer-brand">PlumbNet <span>H2O Engineering</span></a><p>Water, done right.</p></div><div><strong>Quick Links</strong><a href="services.html">Services</a><a href="quote.html">Get a Quote</a><a href="booking.html">Book</a></div><div><strong>Contact</strong><a href="tel:0244993997">0244 993 997</a><a href="mailto:plumbnet10@gmail.com">plumbnet10@gmail.com</a></div></div><p class="copyright">© 2026 PlumbNet H2O Engineering.</p></footer>
+<button id="toTop">↑</button><script src="script.js"></script>
+</body>
+</html>
