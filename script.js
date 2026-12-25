@@ -72,27 +72,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* QUOTE */
+  /* FIX 4: QUOTE — No fake price. Request only. */
   let lastQuote = "";
   const quoteBtn = $("#quoteBtn");
   if (quoteBtn) quoteBtn.addEventListener("click", () => {
-    const job = $("#quoteJob").value, loc = $("#quoteLocation").value, urg = $("#quoteUrgency").value;
     const jobLabel = $("#quoteJob").options[$("#quoteJob").selectedIndex].text;
-    const locLabel = loc === "accra" ? "Within Accra" : "Outside Accra — transport applies";
-    const urgLabel = { normal: "Normal — This week", urgent: "Urgent — Today / Tomorrow", emergency: "Emergency — Now (priority fee may apply)" }[urg];
+    const locLabel = "Accra — All Parts";
+    const urgLabel = { normal: "Normal — This week", urgent: "Urgent — Today / Tomorrow", emergency: "Emergency — Call to confirm" }[$("#quoteUrgency").value];
     lastQuote = `${jobLabel} · ${locLabel} · ${urgLabel}`;
-    $("#quoteResult").textContent = `Estimate: ${lastQuote}. Final price after inspection. We go call you to confirm.`;
+    $("#quoteResult").textContent = `Quote request ready: ${lastQuote}. Send am on WhatsApp — PlumbNet go call you back with a quote. Final price after inspection.`;
   });
   const quoteSend = $("#quoteSend");
   if (quoteSend) quoteSend.addEventListener("click", () => {
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello PlumbNet H2O, I want a quote.\n\nEstimate: ${lastQuote || "Not calculated yet"}\n\nPlease confirm final price.`)}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hello PlumbNet H2O, I want a quote.\n\nQuote request: ${lastQuote || "Not prepared yet"}\n\nPlease call me back with a quote.`)}`, "_blank");
   });
 
   /* DOC BUILDER */
   function downloadDoc(filename, title, lines) {
     const header = `${title}\nPlumbNet H2O Engineering — Accra, Ghana\nWhatsApp: 0244 993 997\nDate: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}\n\n`;
     const body = lines.map(l => `${l}`).join("\n");
-    const footer = `\n\n— — —\nSent from PlumbNet H2O Engineering website.\nFinal price / decision after inspection / interview.`;
+    const footer = `\n\n— — —\nSent from PlumbNet H2O Engineering website.\nFinal price / decision after inspection / interview.\nNote: WhatsApp sends details as text. Attach this DOC yourself inside WhatsApp if you want PlumbNet to have the file.`;
     const blob = new Blob(["\ufeff" + header + body + footer], { type: "application/msword" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
@@ -119,17 +118,30 @@ document.addEventListener("DOMContentLoaded", () => {
       `Experience / Skills: ${$("#apSkills").value || "Not provided"}`,
     ];
   }
+  /* FIX 2: PDF — Print ONLY this booking / application, not whole site */
+  function printOnly(title, lines) {
+    const area = $("#print-area");
+    if (!area) { window.print(); return; }
+    area.innerHTML = `<h2>${title}</h2><p>PlumbNet H2O Engineering — Accra, Ghana · WhatsApp: 0244 993 997</p><p>Date: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p><hr>${lines.map(l => `<p>${l.replace(/</g,"&lt;")}</p>`).join("")}<hr><p>Final price / decision after inspection / interview.</p>`;
+    // Give browser a tick to render, then print, then clear
+    setTimeout(() => { window.print(); setTimeout(() => { area.innerHTML = ""; }, 500); }, 100);
+  }
   const bkDoc = $("#bkDoc");
   if (bkDoc) bkDoc.addEventListener("click", () => {
     if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return; }
     downloadDoc("PlumbNet-Booking.doc", "PLUMBNET H2O — BOOKING REQUEST", getBookingText());
+    const hint = $("#bkHint"); if (hint) hint.textContent = "DOC downloaded. Now tap Send on WhatsApp for details — attach the DOC yourself inside WhatsApp if you want PlumbNet to have the file.";
   });
   const bkPdf = $("#bkPdf");
-  if (bkPdf) bkPdf.addEventListener("click", () => { alert("Tap OK, then for Print screen choose: Destination → Save as PDF."); window.print(); });
+  if (bkPdf) bkPdf.addEventListener("click", () => {
+    if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return; }
+    alert("This will print ONLY your booking — not the whole site. Choose: Destination → Save as PDF.");
+    printOnly("PLUMBNET H2O — BOOKING REQUEST", getBookingText());
+  });
   const bkSend = $("#bkSend");
   if (bkSend) bkSend.addEventListener("click", () => {
     if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return; }
-    const msg = `Hello PlumbNet H2O, I want to book.\n\n${getBookingText().join("\n")}\n\nI go also send my DOC copy. Please confirm.`;
+    const msg = `Hello PlumbNet H2O, I want to book.\n\n${getBookingText().join("\n")}\n\nI downloaded my DOC copy. If I attach it here, that be the file. Please confirm.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   });
   const apDoc = $("#apDoc");
@@ -138,36 +150,46 @@ document.addEventListener("DOMContentLoaded", () => {
     downloadDoc("PlumbNet-Application.doc", "PLUMBNET H2O — JOB APPLICATION", getApplyText());
   });
   const apPdf = $("#apPdf");
-  if (apPdf) apPdf.addEventListener("click", () => { alert("Tap OK, then for Print screen choose: Destination → Save as PDF."); window.print(); });
+  if (apPdf) apPdf.addEventListener("click", () => {
+    if (!$("#apName").value || !$("#apPhone").value) { alert("Please fill Name and Phone first."); return; }
+    alert("This will print ONLY your application — not the whole site. Choose: Destination → Save as PDF.");
+    printOnly("PLUMBNET H2O — JOB APPLICATION", getApplyText());
+  });
   const apSend = $("#apSend");
   if (apSend) apSend.addEventListener("click", () => {
     if (!$("#apName").value || !$("#apPhone").value) { alert("Please fill Name and Phone first."); return; }
-    const msg = `Hello PlumbNet H2O, I want to apply.\n\n${getApplyText().join("\n")}\n\nI go also send my DOC copy. Please call me.`;
+    const msg = `Hello PlumbNet H2O, I want to apply.\n\n${getApplyText().join("\n")}\n\nI downloaded my DOC copy. If I attach it here, that be the file. Please call me.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   });
 
-  /* TRAINED BOT */
+  /* FIX 5: BOT — Whole-word match only. "this" no go trigger "hi", "know" no go trigger emergency. */
   const assistantButton = $("#pj-ai-btn"), assistantBox = $("#pj-ai-box"), assistantClose = $("#pj-ai-close"), assistantMessages = $("#pj-ai-messages"), assistantInput = $("#pj-ai-text"), assistantSend = $("#pj-ai-send");
   let assistantStarted = false;
+  function escapeReg(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function matchesWholeWord(text, keyword){
+    // keyword can be phrase like "bore hole" — match whole phrase with word boundaries
+    const re = new RegExp(`\\b${escapeReg(keyword)}\\b`, "i");
+    return re.test(text);
+  }
   const KNOW = [
-    { keys: ["price","how much","cost","charge","fee","quote"], answer: "Price depends on job, materials and location. Use the Quote Calculator for estimate — Leak / WC / Blocked na small jobs, Borehole / Full House Piping na big jobs. We give final quote after inspection, before work starts. Want to book?" },
-    { keys: ["leak","burst","pipe dey leak","water dey leak"], answer: "Leak repair na our work — pipe, tap, ceiling, hidden leak. Turn off main valve if e dey burst, then book. We go find am, fix am, test am. Is it emergency now?" },
-    { keys: ["blocked","choke","drain","wc no","toilet"], answer: "Blocked pipes / WC / drain — we clear am, flush am, make water flow again. Tell me: WC, sink, or main drain?" },
-    { keys: ["borehole","bore hole"], answer: "Yes! Borehole drilling + pump + tank + pressure system. We do drilling, installation and maintenance. Where is the site? Accra or outside?" },
-    { keys: ["treatment","filter","clean water","soft"], answer: "Yes! Water treatment — filtration, softening, clean & safe water for home & business. Borehole water or pipe water?" },
+    { keys: ["price","how much","cost","charge","fee","quote"], answer: "Price depends on job, materials and location in Accra. Send a Quote Request on this page. We give final quote after inspection, before work starts. Want to book?" },
+    { keys: ["leak","burst"], answer: "Leak repair na our work — pipe, tap, ceiling, hidden leak. Turn off main valve if e dey burst, then book. We go find am, fix am, test am. Is it emergency now?" },
+    { keys: ["blocked","choke","drain","toilet"], answer: "Blocked pipes / WC / drain — we clear am, flush am, make water flow again. Tell me: WC, sink, or main drain?" },
+    { keys: ["borehole","bore hole"], answer: "Yes! Borehole drilling + pump + tank + pressure system. We do drilling, installation and maintenance. Where is the site in Accra?" },
+    { keys: ["treatment","filter","clean water"], answer: "Yes! Water treatment — filtration, softening, clean & safe water for home & business. Borehole water or pipe water?" },
     { keys: ["heater","hot water","geyser"], answer: "Yes! Electric & solar water heaters — sales, installation, repair. Which one you want: electric or solar?" },
     { keys: ["solar"], answer: "Yes! Solar for water heaters & pumps. We install solar water systems and electrical for pumps. Want quote for solar?" },
-    { keys: ["job","apply","work","vacancy","hire","apprentice","helper","electrician","technician"], answer: "We dey hire! Roles: Plumber, Plumber Apprentice / Helper, Electrician, Solar Technician, Borehole / Water Treatment Technician. Fill the Careers form — e go send as DOC / PDF same way. Which role you want?" },
-    { keys: ["where","location","accra","based"], answer: "PlumbNet H2O is based in Accra, Ghana. We travel for borehole, construction and big jobs. Where is your site?" },
-    { keys: ["emergency","urgent","now"], answer: "Emergency? Call now — 0244 993 997. If burst pipe, turn off main valve first. Then tell me your location, we go respond fast." },
-    { keys: ["hello","hi","hey","good morning","good afternoon","good evening"], answer: "Hello! Welcome to PlumbNet H2O Engineering. I fit help with booking, price, borehole, heater, or job application. Wetin you need today?" },
+    { keys: ["job","apply","work","vacancy","hire","apprentice","helper","electrician","technician"], answer: "We dey hire! Roles: Plumber, Plumber Apprentice / Helper, Electrician, Solar Technician, Borehole / Water Treatment Technician. Fill the Careers form — download DOC copy + send details on WhatsApp. Which role you want?" },
+    { keys: ["where","location","accra","based"], answer: "PlumbNet H2O is based in Accra, Ghana — all parts of Accra. Where is your site?" },
+    { keys: ["emergency","urgent"], answer: "Emergency? Call now — 0244 993 997 to check availability. If burst pipe, turn off main valve first. Then tell me your location." },
+    { keys: ["hello","hi","hey","good morning","good afternoon","good evening"], answer: "Hello! Welcome to PlumbNet H2O Engineering. I fit help with booking, quote, borehole, heater, or job application. Wetin you need today?" },
     { keys: ["thank","thanks"], answer: "You are welcome! Anything else? Booking, quote, or job?" },
   ];
-  function findK(msg){ const n = msg.toLowerCase(); for(const it of KNOW){ if(it.keys.some(k => n.includes(k))) return it.answer; } return null; }
+  function findK(msg){ for(const it of KNOW){ if(it.keys.some(k => matchesWholeWord(msg, k))) return it.answer; } return null; }
   function openAssistant() {
     if (!assistantBox || !assistantButton) return;
     assistantBox.classList.add("open"); assistantBox.setAttribute("aria-hidden", "false"); assistantButton.setAttribute("aria-expanded", "true");
-    if (!assistantStarted) { assistantStarted = true; addBotMessage("Hello! Welcome to PlumbNet H2O Engineering."); addBotMessage("I fit help with booking, price, borehole, heater, or job application. Tap one:"); showQuick(["Book a Plumber","How much?","Borehole","Water Heater","Apply for Job"]); }
+    if (!assistantStarted) { assistantStarted = true; addBotMessage("Hello! Welcome to PlumbNet H2O Engineering."); addBotMessage("I fit help with booking, quote, borehole, heater, or job application. Tap one:"); showQuick(["Book a Plumber","How much?","Borehole","Water Heater","Apply for Job"]); }
     setTimeout(() => { if (assistantInput) assistantInput.focus(); }, 200);
   }
   function closeAssistant() { if (!assistantBox || !assistantButton) return; assistantBox.classList.remove("open"); assistantBox.setAttribute("aria-hidden", "true"); assistantButton.setAttribute("aria-expanded", "false"); }
@@ -178,10 +200,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function handleMsg(raw) {
     const msg = raw.trim(); if (!msg) return; addUserMessage(msg);
     const n = msg.toLowerCase();
-    if (n.includes("book")) { addBotMessage("Let's book. Go to Booking section, fill Name, Phone, Location, Service — then Download DOC and Send on WhatsApp. Or tell me: wetin be the problem? Leak, blocked, WC, borehole?"); showQuick(["Leak Repair","Blocked Pipes","WC & Bathroom","Borehole"]); return; }
+    if (matchesWholeWord(n, "book")) { addBotMessage("Let's book. Go to Booking section, fill Name, Phone, Location, Service — then Download DOC and Send details on WhatsApp. Or tell me: wetin be the problem? Leak, blocked, WC, borehole?"); showQuick(["Leak Repair","Blocked Pipes","WC & Bathroom","Borehole"]); return; }
     const ans = findK(msg);
     if (ans) { addBotMessage(ans); return; }
-    addBotMessage("I no fully understand, but I fit help with booking, price, borehole, heater, or job. Which one you want?");
+    addBotMessage("I no fully understand, but I fit help with booking, quote, borehole, heater, or job. Which one you want?");
     showQuick(["Book a Plumber","How much?","Apply for Job"]);
   }
   function sendMsg() { if (!assistantInput) return; const m = assistantInput.value.trim(); if (!m) return; assistantInput.value = ""; handleMsg(m); }
