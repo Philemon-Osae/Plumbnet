@@ -29,10 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Back to top
+  // Back to top - instant, no smooth scroll
   const toTop = $("#toTop");
   window.addEventListener("scroll", () => { if (toTop) toTop.classList.toggle("show", window.scrollY > 400); });
-  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  if (toTop) toTop.addEventListener("click", () => window.scrollTo(0, 0));
 
   // QUOTE PAGE
   let lastQuote = "";
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (quoteBtn) quoteBtn.addEventListener("click", () => {
     const jobLabel = $("#quoteJob").options[$("#quoteJob").selectedIndex].text;
     const urgLabel = { normal: "Normal — This week", urgent: "Urgent — Today / Tomorrow", emergency: "Emergency — Call to confirm" }[$("#quoteUrgency").value];
-    lastQuote = `${jobLabel} · Accra — All Parts · ${urgLabel}`;
+    lastQuote = `${jobLabel}, Accra, All Parts, ${urgLabel}`;
     $("#quoteResult").textContent = `Quote request ready: ${lastQuote}. Send it on WhatsApp — PlumbNet will call you back. Final price after inspection.`;
   });
   const quoteSend = $("#quoteSend");
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function printOnly(title, lines) {
     const area = $("#print-area");
     if (!area) { window.print(); return; }
-    area.innerHTML = `<h2>${title}</h2><p>PlumbNet H2O Engineering — Accra · WhatsApp: 0244 993 997 · Email: ${EMAIL}</p><p>Date: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p><hr>${lines.map(l => `<p>${l.replace(/</g, "&lt;")}</p>`).join("")}<hr><p>Final price / decision after inspection / interview.</p>`;
+    area.innerHTML = `<h2>${title}</h2><p>PlumbNet H2O Engineering — Accra, WhatsApp: 0244 993 997, Email: ${EMAIL}</p><p>Date: ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p><hr>${lines.map(l => `<p>${l.replace(/</g, "&lt;")}</p>`).join("")}<hr><p>Final price / decision after inspection / interview.</p>`;
     window.print();
   }
   window.addEventListener("afterprint", () => { const a = $("#print-area"); if (a) a.innerHTML = ""; });
@@ -110,20 +110,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
-  // NEW - PROPER NICE PDF - Booking only
+  // NEW - PROPER NICE PDF - Booking only - new PlumbNet colours: navy + brick, no teal
   function generateBookingPDF() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
 
-    // Header Bar
-    doc.setFillColor(7, 26, 46);
+    // Header Bar - navy
+    doc.setFillColor(16, 26, 38);
     doc.rect(0, 0, 210, 38, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(22);
     doc.text("PlumbNet", 14, 16);
     doc.setFontSize(9);
-    doc.setTextColor(94, 234, 212);
+    doc.setTextColor(255, 255, 255);
     doc.text("H2O ENGINEERING", 14, 22);
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "normal");
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.text("0244 993 997", 150, 28);
 
     // Title
-    doc.setTextColor(7, 26, 46);
+    doc.setTextColor(16, 26, 38);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
     doc.text("Booking Details", 14, 50);
@@ -142,8 +142,8 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.setTextColor(91, 107, 128);
     doc.text("Date: " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 14, 57);
 
-    // Line
-    doc.setDrawColor(14, 165, 160);
+    // Line - brick
+    doc.setDrawColor(166, 43, 31);
     doc.setLineWidth(0.8);
     doc.line(14, 62, 196, 62);
 
@@ -171,9 +171,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Footer
     y += 4;
-    doc.setFillColor(230, 247, 246);
+    doc.setFillColor(246, 245, 241);
     doc.rect(14, y, 182, 22, "F");
-    doc.setTextColor(7, 26, 46);
+    doc.setTextColor(16, 26, 38);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.text("Thank you for choosing PlumbNet H2O Engineering.", 18, y + 9);
