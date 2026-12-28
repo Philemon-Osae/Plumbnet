@@ -1,13 +1,13 @@
 :root{
-  --navy:#101A26;
-  --navy2:#182636;
-  --brick:#A62B1F;
-  --brick-dark:#8A231A;
-  --paper:#F6F5F1;
+  --navy:#14315E;
+  --navy2:#1E3F73;
+  --brick:#C81E1E;
+  --brick-dark:#A61717;
+  --paper:#F2F5F9;
   --card:#fff;
-  --line:#D8D5CE;
-  --text:#161B22;
-  --muted:#5A636E;
+  --line:#D9E0EB;
+  --text:#101E33;
+  --muted:#4A5A73;
   --radius:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +21,7 @@ h1{font-size:clamp(42px,6vw,68px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-si
 /* Unvibe: no eyebrow. If HTML still has .eyebrow, render it as normal sentence text */
 .eyebrow{font-size:13px;font-weight:700;color:var(--muted);display:block}
 .dot{display:none}
-.topbar{background:var(--navy);color:#CBD8E6;font-size:12px}
+.topbar{background:var(--navy);color:#CBD5E8;font-size:12px}
 .topbar-inner{display:flex;justify-content:space-between;gap:8px;padding:9px 22px;flex-wrap:wrap;align-items:center}
 .topbar-links{display:flex;gap:18px;flex-wrap:wrap}.topbar-links a{color:#fff;font-weight:600;white-space:nowrap}
 .site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--navy)}
@@ -41,17 +41,19 @@ h1{font-size:clamp(42px,6vw,68px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-si
 .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:36px;align-items:start;position:relative;z-index:1}
 .hero h1 span{color:#fff}
 .hero-availability{font-size:14px;color:#C7D6E6;margin-bottom:14px}
-.hero-sub{margin:18px 0 22px;color:#C7D6E6;max-width:560px;font-size:17px}
+.hero-sub{margin:18px 0 22px;color:#CBD5E8;max-width:560px;font-size:17px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 22px;border-radius:8px;font-weight:700;font-size:14px;border:1px solid transparent}
 .btn-primary{background:var(--brick);color:#fff}.btn-primary:hover{background:var(--brick-dark)}
-.btn-dark{background:var(--navy);color:#fff}
+.btn-dark{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
 .btn-ghost-dark{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn-outline{border-color:var(--navy);color:var(--navy);background:#fff}
 .btn-light{background:#EEF2F5;color:var(--navy);border-color:var(--line)}
 .btn-white{background:#fff;color:var(--navy)}.btn-ghost-light{border-color:rgba(255,255,255,.4);color:#fff}
 .btn-full{width:100%}.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn-row .btn{flex:1;min-width:0}
+/* FIX: hero proof is now a sentence, not 3 pill stats */
+.hero-proof-text{margin-top:20px;font-size:15px;color:#CBD5E8;line-height:1.5;max-width:52ch}
 .hero-proof{display:flex;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15)}
 .hero-proof strong{display:block;font-size:22px;font-family:"Barlow Condensed"}.hero-proof span{font-size:12px;color:#A9BFD3}
 .hero-card{background:#fff;color:var(--text);border-radius:12px;padding:26px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -77,7 +79,7 @@ h1{font-size:clamp(42px,6vw,68px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-si
 .process-grid{display:flex;flex-direction:column;gap:0;margin-top:28px;border-top:1px solid rgba(255,255,255,.2)}
 .process-grid div{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.15);border-radius:0;padding:18px 0;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
 .process-grid span{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
-.process-grid p{font-size:14px;color:#C7D6E6}
+.process-grid p{font-size:14px;color:#CBD5E8}
 .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
 .buttons-left{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .reviews{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
@@ -112,6 +114,10 @@ h1{font-size:clamp(42px,6vw,68px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-si
 .steps li:before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brick)}
 .steps li span{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.5;margin-top:2px}
 .guarantee{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.guarantee p{font-size:13px;color:var(--muted)}
+/* FIX: roles are now a list, not pills */
+.role-list{list-style:none;padding:0;margin:0 0 16px}
+.role-list li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.role-list li:last-child{border-bottom:0}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.roles span{padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700}
 .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .faq-card details{border-bottom:1px solid var(--line);padding:14px 0}.faq-card details:last-child{border-bottom:0}
@@ -121,7 +127,7 @@ h1{font-size:clamp(42px,6vw,68px)} h2{font-size:clamp(30px,4vw,44px)} h3{font-si
 .contact-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:20px;align-items:start}
 .contact-list{display:flex;flex-direction:column;gap:12px;margin:18px 0}
 .contact-item{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:10px}.contact-item small{font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:800}.contact-item strong{font-size:15px}.contact-item span{font-size:12px;color:var(--muted)}
-.site-footer{background:var(--navy);color:#CBD8E6;padding:44px 0 22px;margin-top:0}
+.site-footer{background:var(--navy);color:#CBD5E8;padding:44px 0 22px;margin-top:0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 .footer-brand{font-family:"Barlow Condensed";font-size:26px;color:#fff;font-weight:800;text-transform:uppercase}.footer-brand span{color:#fff}
 .footer-grid strong{color:#fff;display:block;margin-bottom:10px}.footer-grid a,.footer-grid span{display:block;font-size:13px;margin-bottom:8px}
