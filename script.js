@@ -5,6 +5,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP = "233244993997";
   const EMAIL = "plumbnet10@gmail.com";
 
+  // FIX: inline error instead of alert() — shows next to the problem
+  function showFormError(msg, focusEl) {
+    let box = $("#formError");
+    if (!box) {
+      box = document.createElement("p");
+      box.id = "formError";
+      box.style.cssText = "color:#C81E1E;font-size:14px;font-weight:600;margin:10px 0 0;";
+      box.setAttribute("role", "alert");
+      const anchor = $("#bkSend") || $("#apSend") || $("#quoteSend") || document.querySelector(".card");
+      if (anchor && anchor.parentElement) anchor.parentElement.prepend(box);
+      else document.querySelector(".card")?.prepend(box);
+    }
+    box.textContent = msg;
+    if (focusEl) focusEl.focus();
+  }
+  function clearFormError() { $("#formError")?.remove(); }
+
   // Mobile menu
   const menuToggle = $("#menuToggle");
   const navLinks = $("#navLinks");
@@ -102,21 +119,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   window.addEventListener("afterprint", () => { const a = $("#print-area"); if (a) a.innerHTML = ""; });
 
-  // BOOKING validation
+  // BOOKING validation — FIX: inline error, no alert()
   function bookingValid() {
-    if (!$("#bkName").value || !$("#bkPhone").value || !$("#bkLocation").value) { alert("Please fill Name, Phone and Location first."); return false; }
+    clearFormError();
+    if (!$("#bkName").value) { showFormError("Please fill your full name first.", $("#bkName")); return false; }
+    if (!$("#bkPhone").value) { showFormError("Please fill your phone / WhatsApp number first.", $("#bkPhone")); return false; }
+    if (!$("#bkLocation").value) { showFormError("Please fill your location / address first.", $("#bkLocation")); return false; }
     const picked = [...document.querySelectorAll("#bkServices input:checked")];
-    if (document.querySelector("#bkServices") && picked.length === 0) { alert("Please tick at least 1 service."); return false; }
+    if (document.querySelector("#bkServices") && picked.length === 0) { showFormError("Please tick at least 1 service.", $("#bkServices")); return false; }
     return true;
   }
 
-  // NEW - PROPER NICE PDF - Booking only - new PlumbNet colours: navy + brick, no teal
+  // NEW - PROPER NICE PDF - Booking only - BRIGHTER PlumbNet colours: brighter navy + bright red, no teal
   function generateBookingPDF() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
 
-    // Header Bar - navy
-    doc.setFillColor(16, 26, 38);
+    // Header Bar - brighter navy #14315E
+    doc.setFillColor(20, 49, 94);
     doc.rect(0, 0, 210, 38, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
@@ -133,24 +153,24 @@ document.addEventListener("DOMContentLoaded", () => {
     doc.text("0244 993 997", 150, 28);
 
     // Title
-    doc.setTextColor(16, 26, 38);
+    doc.setTextColor(20, 49, 94);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
     doc.text("Booking Details", 14, 50);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(11);
-    doc.setTextColor(91, 107, 128);
+    doc.setTextColor(74, 90, 115);
     doc.text("Date: " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 14, 57);
 
-    // Line - brick
-    doc.setDrawColor(166, 43, 31);
+    // Line - bright red #C81E1E
+    doc.setDrawColor(200, 30, 30);
     doc.setLineWidth(0.8);
     doc.line(14, 62, 196, 62);
 
     // Body - Big and Clean
     const lines = getBookingText();
     let y = 72;
-    doc.setTextColor(14, 30, 50);
+    doc.setTextColor(16, 30, 50);
     lines.forEach(line => {
       const parts = line.split(": ");
       const label = parts[0] + ":";
@@ -171,16 +191,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Footer
     y += 4;
-    doc.setFillColor(246, 245, 241);
+    doc.setFillColor(242, 245, 249);
     doc.rect(14, y, 182, 22, "F");
-    doc.setTextColor(16, 26, 38);
+    doc.setTextColor(20, 49, 94);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.text("Thank you for choosing PlumbNet H2O Engineering.", 18, y + 9);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.text("Final price after inspection. We will call you to confirm.", 18, y + 16);
-    doc.setTextColor(91, 107, 128);
+    doc.setTextColor(74, 90, 115);
     doc.setFontSize(9);
     doc.text("PlumbNet H2O Engineering  |  GE-177-3880, Ashongman, Accra  |  plumbnet10@gmail.com", 14, 282);
     return doc;
@@ -207,7 +227,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // CAREERS buttons
   function applyValid() {
-    if (!$("#apName").value || !$("#apPhone").value) { alert("Please fill Name and Phone first."); return false; }
+    clearFormError();
+    if (!$("#apName").value) { showFormError("Please fill your full name first.", $("#apName")); return false; }
+    if (!$("#apPhone").value) { showFormError("Please fill your phone number first.", $("#apPhone")); return false; }
     return true;
   }
   const apDoc = $("#apDoc");
